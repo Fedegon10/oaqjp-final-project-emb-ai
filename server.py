@@ -4,6 +4,8 @@ from flask import Flask, jsonify, render_template, request
 
 from EmotionDetection import emotion_detector
 
+# Flask expects the application object to be named app.
+# pylint: disable=invalid-name
 app = Flask(__name__)
 
 
@@ -15,12 +17,14 @@ def home():
 
 @app.route("/emotionDetector", methods=["GET"])
 def emotion_detector_route():
-    """Analyze supplied text and return an emotion summary."""
+    """Analyze supplied text and return the emotion scores."""
     text_to_analyze = request.args.get("textToAnalyze", "")
+
     if not text_to_analyze.strip():
         return "Invalid text! Please try again!", 400
 
     result = emotion_detector(text_to_analyze)
+
     if result["dominant_emotion"] is None:
         return "Invalid text! Please try again!", 400
 
